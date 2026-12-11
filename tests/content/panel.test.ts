@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import { mountPanel } from "../../src/content/panel";
 import type { Finding, Severity, TermsDoc } from "../../src/shared/types";
 
@@ -10,10 +10,10 @@ const docs: TermsDoc[] = [{ url: "https://t.example/terms", kind: "text", text: 
 const host = () => document.querySelector("[data-tc-warner]") as HTMLElement | null;
 const shadowText = () => host()?.shadowRoot?.textContent ?? "";
 
-let actions: { copyForClaude: ReturnType<typeof vi.fn>; openUrl: ReturnType<typeof vi.fn> };
+let actions: { copyForClaude: Mock<(text: string) => Promise<void>>; openUrl: Mock<(url: string) => void> };
 beforeEach(() => {
   document.body.innerHTML = "";
-  actions = { copyForClaude: vi.fn(async () => {}), openUrl: vi.fn() };
+  actions = { copyForClaude: vi.fn(async (_t: string) => {}), openUrl: vi.fn((_u: string) => {}) };
 });
 
 describe("panel", () => {
@@ -69,6 +69,11 @@ describe("panel", () => {
     const a = host()!.shadowRoot!.querySelector("a") as HTMLAnchorElement;
     expect(a.href).toBe("https://t.example/terms");
     expect(a.textContent).toBe("Open terms");
+  });
+
+  test("no serious findings says so", () => {
+    mountPanel(document, actions).render({ kind: "result", host: "h", docs, result: { status: "ok", docUrls: [], findings: [f("Low", "low")] } });
+    expect(shadowText()).toContain("No money traps found");
   });
 
   test("checking state renders its copy", () => {

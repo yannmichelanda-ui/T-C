@@ -89,7 +89,10 @@ export function mountPanel(doc: Document, actions: PanelActions): { render(s: Pa
   function renderOk(panel: HTMLElement, findings: Finding[]) {
     const sorted = sortFindings(findings);
     const c = summarize(sorted);
-    panel.append(el(doc, "div", `⚠ ${c.high + c.medium} serious, ${c.low} minor`, "summary"));
+    const serious = c.high + c.medium;
+    panel.append(serious
+      ? el(doc, "div", `⚠ ${serious} serious, ${c.low} minor`, "summary")
+      : el(doc, "div", "✓ No money traps found", "muted"));
     for (const f of sorted.filter((x) => x.severity !== "low")) panel.append(findingItem(doc, f));
     const lows = sorted.filter((x) => x.severity === "low");
     if (lows.length) {

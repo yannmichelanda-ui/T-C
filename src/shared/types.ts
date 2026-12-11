@@ -42,6 +42,6 @@ export type Msg =
   | { type: "fetchDoc"; url: string }
   | { type: "analyze"; docs: TermsDoc[] }
   | { type: "report"; result: AnalysisResult }
-  | { type: "getTabResult" }
+  | { type: "getTabResult"; tabId: number }
   | { type: "testHelper" }
   | { type: "checkThisPage" };

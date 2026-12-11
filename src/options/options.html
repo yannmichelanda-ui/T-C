@@ -1,1 +1,27 @@
-<!doctype html><meta charset="utf-8"><title>T&C check options</title><body><script src="options.js"></script></body>
+<!doctype html>
+<html><head><meta charset="utf-8"><title>T&amp;C check — settings</title>
+<style>
+body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 560px; margin: 24px auto; color: #1a1a1a; padding: 0 16px; }
+h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; }
+input { font: inherit; padding: 6px 8px; width: 220px; }
+button { font: inherit; padding: 6px 12px; margin-left: 6px; cursor: pointer; }
+code { background: #f1f1f1; padding: 2px 5px; border-radius: 4px; }
+.status { margin-top: 8px; } .ok { color: #2E7D32; } .bad { color: #b71c1c; }
+</style></head>
+<body>
+<h1>T&amp;C Money-Trap Warner</h1>
+<p>Checks run through Claude Code on this computer, using your Claude plan. There's no extra cost.</p>
+
+<h2>1. Install the helper (once)</h2>
+<p>In Terminal, go to the folder you downloaded this extension into and run:</p>
+<p><code>./helper/install.sh</code></p>
+<p>Claude Code must be installed and logged in. Then press:</p>
+<button id="test" style="margin-left:0">Test helper</button>
+<div id="testStatus" class="status"></div>
+
+<h2>2. Model (optional)</h2>
+<p>Leave empty to use Claude Code's default. Examples: <code>sonnet</code>, <code>opus</code>, <code>haiku</code>.</p>
+<input id="model" placeholder="Claude Code default"><button id="save">Save</button>
+<div id="saveStatus" class="status"></div>
+<script src="options.js"></script>
+</body></html>
