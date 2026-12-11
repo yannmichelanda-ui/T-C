@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "T&C Money-Trap Warner",
+  "version": "0.1.0",
+  "description": "Warns about terms and conditions clauses that can cost you money, before you accept them.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5VUHOVav7WleTPUXeHi75EuxVWqdPPP6hh+05oKeEmpK+u/nhXL7XA9nW16IxRMdepYeUFdzN0ipji/0oLS8bLFLDyKRP6SrAvEyQOtjAZGNDkwuOU1v73W5eXZBZnWziHxrkr5sCwD7lfYGWvQ2/Guq34mNZ/Z5d5nA/EtObYkLRDtlJ3IB347ALPCcCeOq3X4fBMDf8AkEHegaISbf6v0G3DKOUI730dfRsjQIXdwnOiih/Ig1Wa8VLD2AGWO2T0wG/EMYIahN0UWDbFYTk2q0goZUifuYF90ESFYZe48IDyNVYvyvfQs5IIHoXLsvjoqkM101DVNI+FS+AgyJpwIDAQAB",
+  "permissions": ["storage", "nativeMessaging", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "T&C check" },
+  "options_page": "options.html"
+}
