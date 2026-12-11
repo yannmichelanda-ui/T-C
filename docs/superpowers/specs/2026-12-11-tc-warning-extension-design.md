@@ -96,8 +96,8 @@ user signs up for things rarely, so per-document cost is negligible.
 - Manual "Check this page" uses the current tab's rendered text instead of fetching.
 
 ### 3. Analysis (Claude API)
-- One request per document (or the combined docs), using a current Sonnet-class Claude model;
-  exact model ID chosen at plan time.
+- One request per document (or the combined docs), using Claude Opus 5.5
+  (`claude-opus-5-5`), with server-side refusal fallback enabled.
 - Prompt asks for structured JSON: a list of clauses, each with
   `category` (penalty / liability-loss-damage / auto-renewal / cancellation-fee / other-fee),
   `trigger` (when it applies, plain language), `cost` (amount or formula, e.g. "up to 300% of ticket
