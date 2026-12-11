@@ -16,6 +16,8 @@ Each check counts toward your plan's usage limits.
 3. A panel in the bottom-right corner lists each money trap as *when it applies → what it costs*, with the
    original sentence underneath. The toolbar icon shows how many serious ones were found.
 
+![The warning panel on a sign-up page](docs/screenshots/panel.png)
+
 Nothing is blocked: you decide whether to accept. If nothing serious is found, only the icon changes (✓).
 
 ## Setup (once, on your Mac)
