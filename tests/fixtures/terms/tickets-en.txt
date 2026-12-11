@@ -1,0 +1,48 @@
+SELLER TERMS AND CONDITIONS — RESALE MARKETPLACE (SYNTHETIC TEST DOCUMENT)
+
+1. About these terms
+1.1 These Seller Terms govern your use of the marketplace to list and sell tickets for live events. They apply in addition to our General Terms of Use and our Privacy Notice. By creating a seller account or listing a ticket, you accept these Seller Terms.
+1.2 We may update these Seller Terms from time to time. The version published on the website at the time you create a listing applies to that listing.
+
+2. Your seller account
+2.1 You must be at least 18 years old and resident in a country where we operate to open a seller account.
+2.2 You must provide accurate information, including your name, address, telephone number and a valid payment method. You must keep this information up to date.
+2.3 You are responsible for all activity on your account and must keep your password confidential.
+2.4 We may verify your identity at any time and may suspend your account while verification is pending.
+
+3. Listing tickets
+3.1 You may only list tickets that you own, or that you are entitled to sell, at the moment of listing.
+3.2 Each listing must describe the ticket accurately, including the event, date, section, row, seat numbers where applicable, and any restrictions printed on the ticket.
+3.3 You set the price of your listing. Prices are shown to buyers including our buyer service fee.
+3.4 A listing remains active until you remove it, until the ticket is sold, or until the event starts. Listings are not removed automatically if you sell the same ticket elsewhere. You are responsible for removing a listing as soon as the ticket is no longer available to you.
+3.5 We may remove listings that we reasonably believe breach these Seller Terms or applicable law.
+
+4. Sales
+4.1 A sale is concluded as soon as a buyer completes checkout for your listing. You will receive a confirmation e-mail. You are not able to cancel a concluded sale.
+4.2 By listing a ticket you make a binding offer to sell it at the listed price to any buyer on the marketplace.
+
+5. Delivery
+5.1 You must deliver the ticket using the delivery method stated in the listing, no later than 48 hours before the start of the event, or within 24 hours of the sale if the sale takes place less than 48 hours before the event.
+5.2 For mobile tickets, delivery takes place through the official transfer function of the ticket issuer. For PDF tickets, you upload the file to the marketplace.
+5.3 You must keep proof of delivery for at least 90 days after the event.
+
+6. Failure to deliver
+6.1 If you fail to deliver a sold ticket in accordance with clause 5, or deliver a ticket that is invalid, duplicated or does not grant entry, we will source a replacement ticket for the buyer or refund the buyer.
+6.2 In that case you shall pay us a penalty of up to 300% of the ticket price of the sold listing, to cover the cost of replacement tickets, refunds and administration. We may charge this amount to the payment method held on file for your account, deduct it from any payout owed to you, or recover it through a collection agency.
+6.3 Repeated failures to deliver may lead to permanent closure of your account.
+
+7. Fees and payouts
+7.1 We charge sellers a service fee of 10% of the sale price, which is deducted from your payout.
+7.2 Payouts are made to your registered bank account within 7 working days after the event has taken place, provided no complaint has been raised by the buyer.
+7.3 You are responsible for any taxes due on your sales.
+
+8. Complaints
+8.1 Buyers may raise a complaint up to 72 hours after the event. While a complaint is open, we may withhold the related payout.
+8.2 We will decide complaints fairly, on the basis of the evidence provided by both parties.
+
+9. Liability
+9.1 Nothing in these Seller Terms limits liability that cannot be limited by law.
+9.2 We are not liable for the cancellation or postponement of events by organisers.
+
+10. Law and disputes
+10.1 These Seller Terms are governed by the laws of the country in which our company is registered. Disputes will be submitted to the competent courts of that country, unless mandatory consumer law provides otherwise.

@@ -1,0 +1,35 @@
+TERMS OF USE — NOTES APP (SYNTHETIC TEST DOCUMENT)
+
+1. Welcome
+1.1 These Terms of Use apply to our free note-taking app for phones, tablets and computers. By creating an account you agree to these terms.
+1.2 The app is free. We do not offer paid plans, in-app purchases or subscriptions, and we will never charge you for using the app.
+
+2. Your account
+2.1 You need an e-mail address to create an account. You can delete your account at any time from the settings screen; there is no notice period.
+2.2 Keep your password safe and do not share your account with others.
+
+3. Your notes
+3.1 Your notes belong to you. We only store them so that we can show them to you on your devices.
+3.2 You can export all of your notes at any time as plain text or Markdown files.
+3.3 When you delete your account, we delete your notes from our servers within 30 days.
+
+4. Acceptable use
+4.1 Do not use the app to store or share content that is illegal.
+4.2 Do not try to break into other people's accounts or interfere with the service.
+
+5. Availability
+5.1 We try to keep the app available at all times but cannot guarantee that it will never be interrupted.
+5.2 We may update the app to add features or fix problems. Some updates may be required to keep using sync.
+
+6. Ending the service
+6.1 If we ever decide to stop offering the app, we will tell you at least 90 days in advance so that you can export your notes.
+
+7. Liability
+7.1 We are responsible for losses you suffer that are a foreseeable result of our breach of these terms or our negligence, as required by law.
+7.2 Please keep your own backups of notes that are important to you.
+
+8. Changes to these terms
+8.1 If we change these terms, we will tell you in the app before the change takes effect. If you do not agree, you can delete your account at no cost.
+
+9. Contact
+9.1 Questions about these terms can be sent through the support form in the app.
