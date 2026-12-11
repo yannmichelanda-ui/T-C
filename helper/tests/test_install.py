@@ -42,6 +42,7 @@ def test_install_writes_manifest_and_config(tmp_path):
         assert os.stat(m["path"]).st_mode & stat.S_IXUSR
     cfg = json.loads((tmp_path / "install" / "config.json").read_text())
     assert cfg["claude_path"] == str(bindir / "claude")
+    assert cfg["path"].startswith(str(bindir))
     assert (tmp_path / "install" / "tc_helper.py").exists()
     assert (tmp_path / "install" / "analyze.py").exists()
 

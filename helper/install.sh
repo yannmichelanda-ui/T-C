@@ -39,10 +39,10 @@ LAUNCHER="$INSTALL_DIR/tc-helper"
 printf '#!/bin/bash\nexec "%s" "%s" "$@"\n' "$PY" "$INSTALL_DIR/tc_helper.py" > "$LAUNCHER"
 chmod 755 "$LAUNCHER"
 
-"$PY" - "$INSTALL_DIR/config.json" "$CLAUDE" <<'PYEOF'
+"$PY" - "$INSTALL_DIR/config.json" "$CLAUDE" "$PATH" <<'PYEOF'
 import json, sys
 with open(sys.argv[1], "w", encoding="utf-8") as f:
-    json.dump({"claude_path": sys.argv[2]}, f, indent=2)
+    json.dump({"claude_path": sys.argv[2], "path": sys.argv[3]}, f, indent=2)
 PYEOF
 
 IFS=':' read -r -a HOST_DIRS <<< "$NATIVE_HOSTS_DIRS"
