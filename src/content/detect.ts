@@ -11,7 +11,9 @@ const TERMS_RE =
 const ACCEPT_RE =
   /agree|accept|akzeptier|acepto|aceptar|akkoord|accetto|accettare|godkann|by (creating|signing|continuing|registering)/;
 const SIGNUP_RE =
-  /sign ?up|create account|create an account|\bregist|\bbook\b|\bpay\b|checkout|continue|crear cuenta|account aanmaken|konto erstellen|creer un compte|inscri|crea account|iscriviti|acquista|skapa konto|\bkop\b|betala|fortsatt/;
+  /sign ?up|create account|create an account|\bregist|\bbook\b|\bpay\b|checkout|crear cuenta|account aanmaken|konto erstellen|creer un compte|inscri|crea account|iscriviti|acquista|skapa konto|\bkop\b|betala/;
+// Cookie and site-usage notices are not sign-ups.
+const SITE_NOTICE_RE = /cookie|(using|use of|browse|browsing) (this|our) (site|website)/;
 
 function norm(s: string | null | undefined): string {
   return (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ");
@@ -27,8 +29,10 @@ function hasAcceptContext(a: HTMLAnchorElement): boolean {
   let el: Element | null = a.parentElement;
   for (let depth = 0; el && depth < maxDepth; depth++, el = el.parentElement) {
     if (el.tagName === "BODY" || el.tagName === "HTML") break;
+    const text = norm(el.textContent);
+    if (SITE_NOTICE_RE.test(text)) return false;
     if (el.tagName === "LABEL" || el.querySelector('input[type="checkbox"]')) return true;
-    if (ACCEPT_RE.test(norm(el.textContent))) return true;
+    if (ACCEPT_RE.test(text)) return true;
   }
   return false;
 }

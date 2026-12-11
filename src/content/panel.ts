@@ -86,13 +86,29 @@ export function mountPanel(doc: Document, actions: PanelActions): { render(s: Pa
     return panel;
   }
 
-  function renderOk(panel: HTMLElement, findings: Finding[]) {
+  function openLinks(panel: HTMLElement, urls: string[]) {
+    for (const url of urls) {
+      const a = el(doc, "a", "Open terms");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      panel.append(a);
+    }
+  }
+
+  function renderOk(panel: HTMLElement, findings: Finding[], unreadUrls: string[]) {
     const sorted = sortFindings(findings);
     const c = summarize(sorted);
     const serious = c.high + c.medium;
-    panel.append(serious
-      ? el(doc, "div", `⚠ ${serious} serious, ${c.low} minor`, "summary")
-      : el(doc, "div", "✓ No money traps found", "muted"));
+    if (serious) panel.append(el(doc, "div", `⚠ ${serious} serious, ${c.low} minor`, "summary"));
+    else if (!unreadUrls.length) panel.append(el(doc, "div", "✓ No money traps found", "muted"));
+    if (unreadUrls.length) {
+      const n = unreadUrls.length;
+      panel.append(el(doc, "div",
+        `Couldn't read ${n} of the linked document${n === 1 ? "" : "s"} — check ${n === 1 ? "it" : "them"} yourself, or open ${n === 1 ? "it" : "them"} and press Check this page:`,
+        "error"));
+      openLinks(panel, unreadUrls);
+    }
     for (const f of sorted.filter((x) => x.severity !== "low")) panel.append(findingItem(doc, f));
     const lows = sorted.filter((x) => x.severity === "low");
     if (lows.length) {
@@ -107,17 +123,11 @@ export function mountPanel(doc: Document, actions: PanelActions): { render(s: Pa
     panel.append(el(doc, "div", "Couldn't check these terms", "error"), el(doc, "div", result.message, "muted"));
     if (result.reason === "no_helper") {
       const p = el(doc, "div", "One-time setup: in Terminal, run ", "muted");
-      p.append(el(doc, "code", "./helper/install.sh"), doc.createTextNode(" from the extension folder."));
+      p.append(el(doc, "code", "./helper/install.sh"), doc.createTextNode(" from the T-C folder you downloaded."));
       panel.append(p);
     }
     if (result.reason === "unreadable" || result.reason === "fetch_failed") {
-      for (const url of result.docUrls) {
-        const a = el(doc, "a", "Open terms");
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "noopener";
-        panel.append(a);
-      }
+      openLinks(panel, result.docUrls);
     }
     if (docs.length) {
       const btn = el(doc, "button", "Check with Claude", "action");
@@ -136,7 +146,7 @@ export function mountPanel(doc: Document, actions: PanelActions): { render(s: Pa
       panel.append(el(doc, "div", "Checking terms…", "muted"));
       return;
     }
-    if (state.result.status === "ok") renderOk(panel, state.result.findings);
+    if (state.result.status === "ok") renderOk(panel, state.result.findings, state.result.unreadUrls ?? []);
     else renderError(panel, state.result, state.docs);
   }
 

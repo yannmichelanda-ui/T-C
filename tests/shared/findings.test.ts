@@ -22,5 +22,6 @@ describe("findings helpers", () => {
     expect(shouldShowPanel({ status: "ok", findings: [f("A", "low"), f("B", "medium")], docUrls: [] })).toBe(true);
     expect(shouldShowPanel({ status: "ok", findings: [f("A", "low")], docUrls: [] })).toBe(false);
     expect(shouldShowPanel({ status: "ok", findings: [], docUrls: [] })).toBe(false);
+    expect(shouldShowPanel({ status: "ok", findings: [], docUrls: [], unreadUrls: ["u"] })).toBe(true);
   });
 });

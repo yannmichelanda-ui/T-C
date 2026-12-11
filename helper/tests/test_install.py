@@ -44,6 +44,9 @@ def test_install_writes_manifest_and_config(tmp_path):
     assert cfg["claude_path"] == str(bindir / "claude")
     assert cfg["path"].startswith(str(bindir))
     assert (tmp_path / "install" / "tc_helper.py").exists()
+    launcher = (tmp_path / "install" / "tc-helper").read_text()
+    assert str(bindir / "python3") not in launcher
+    assert os.path.realpath(shutil.which("python3")) in launcher
     assert (tmp_path / "install" / "analyze.py").exists()
 
 

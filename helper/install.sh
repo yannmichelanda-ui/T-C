@@ -12,6 +12,9 @@ if [ -z "$PY" ] || ! "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3,
   exit 1
 fi
 
+# Record the real interpreter, not a pyenv/asdf shim that only works inside a shell.
+PY="$("$PY" -c 'import os, sys; print(os.path.realpath(sys.executable))')"
+
 CLAUDE="$(command -v claude || true)"
 if [ -z "$CLAUDE" ]; then
   echo "Claude Code wasn't found. Install Claude Code, log in once by running 'claude', then run this again."

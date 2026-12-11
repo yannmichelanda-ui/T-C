@@ -54,6 +54,7 @@ describe("cache", () => {
     expect(await cacheKey(docs, "")).toBe(a);
     expect(await cacheKey([{ ...docs[0], text: "Other." } as TermsDoc], "")).not.toBe(a);
     expect(await cacheKey(docs, "sonnet")).not.toBe(a);
+    expect(await cacheKey([{ ...docs[0], url: "https://t.example/terms?session=9" } as TermsDoc], "")).toBe(a);
   });
 
   test("setCached stores ok results only", async () => {
@@ -65,6 +66,15 @@ describe("cache", () => {
   });
 });
 
+function memTabs() {
+  const m = new Map<number, AnalysisResult>();
+  return {
+    get: vi.fn(async (id: number) => m.get(id) ?? null),
+    set: vi.fn(async (id: number, r: AnalysisResult) => { m.set(id, r); }),
+    clear: vi.fn(async (id: number) => { m.delete(id); }),
+  };
+}
+
 describe("router", () => {
   function deps(analyzeResult: AnalysisResult) {
     return {
@@ -73,6 +83,7 @@ describe("router", () => {
       ping: vi.fn(async () => ({ status: "ok" as const, findings: [], docUrls: [] })),
       getModel: vi.fn(async () => null),
       setBadge: vi.fn(),
+      tabs: memTabs(),
     };
   }
 
@@ -104,10 +115,21 @@ describe("router", () => {
     const rep: AnalysisResult = { status: "error", reason: "unreadable", message: "m", docUrls: [] };
     await route({ type: "report", result: rep }, 3);
     expect(await route({ type: "getTabResult", tabId: 3 }, undefined)).toEqual(rep);
+    expect(d.tabs.set).toHaveBeenCalledWith(3, rep);
+  });
+
+  test("cached result reports the current document urls", async () => {
+    const ok: AnalysisResult = { status: "ok", findings: [], docUrls: ["https://t.example/terms"] };
+    const route = createRouter(deps(ok));
+    await route({ type: "analyze", docs }, 1);
+    const moved: TermsDoc[] = [{ ...docs[0], url: "https://t.example/terms?x=1" } as TermsDoc];
+    expect(await route({ type: "analyze", docs: moved }, 1)).toMatchObject({ docUrls: ["https://t.example/terms?x=1"] });
   });
 
   test("badgeFor", () => {
     expect(badgeFor({ status: "ok", findings: [f("a", "medium")], docUrls: [] })).toEqual({ text: "✓", color: "#2E7D32" });
     expect(badgeFor({ status: "error", reason: "timeout", message: "", docUrls: [] })).toEqual({ text: "!", color: "#616161" });
+    expect(badgeFor({ status: "ok", findings: [], docUrls: [], unreadUrls: ["u"] })).toEqual({ text: "!", color: "#616161" });
+    expect(badgeFor({ status: "ok", findings: [f("a", "high")], docUrls: [], unreadUrls: ["u"] })).toEqual({ text: "1", color: "#C62828" });
   });
 });

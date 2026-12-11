@@ -50,6 +50,7 @@ describe("panel", () => {
     expect(text).toContain("Couldn't check these terms");
     expect(text).toContain("The helper isn't installed yet.");
     expect(text).toContain("./helper/install.sh");
+    expect(text).toContain("T-C folder you downloaded");
     expect(text).toContain("Check with Claude");
   });
 
@@ -74,6 +75,14 @@ describe("panel", () => {
   test("no serious findings says so", () => {
     mountPanel(document, actions).render({ kind: "result", host: "h", docs, result: { status: "ok", docUrls: [], findings: [f("Low", "low")] } });
     expect(shadowText()).toContain("No money traps found");
+  });
+
+  test("unread documents are listed with links", () => {
+    mountPanel(document, actions).render({ kind: "result", host: "h", docs, result: { status: "ok", docUrls: [], findings: [], unreadUrls: ["https://t.example/rental"] } });
+    expect(shadowText()).toContain("Couldn't read");
+    expect(shadowText()).not.toContain("No money traps found");
+    const a = [...host()!.shadowRoot!.querySelectorAll("a")].find((x) => x.href === "https://t.example/rental");
+    expect(a?.textContent).toBe("Open terms");
   });
 
   test("checking state renders its copy", () => {

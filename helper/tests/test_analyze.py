@@ -53,6 +53,16 @@ def test_tools_disabled_for_text(tmp_path):
     assert argv[argv.index("--output-format") + 1] == "json"
 
 
+def test_user_config_is_isolated(tmp_path):
+    _, runner = go(tmp_path, "ok", docs=(TEXT_DOC, PDF_DOC))
+    argv = runner.calls()[0]["argv"]
+    assert "--strict-mcp-config" in argv
+    assert json.loads(argv[argv.index("--mcp-config") + 1]) == {"mcpServers": {}}
+    assert argv[argv.index("--setting-sources") + 1] == ""
+    assert "--disable-slash-commands" in argv
+    assert argv[argv.index("--permission-mode") + 1] == "dontAsk"
+
+
 def test_pdf_enables_only_read(tmp_path):
     _, runner = go(tmp_path, "ok", docs=(PDF_DOC,))
     call = runner.calls()[0]

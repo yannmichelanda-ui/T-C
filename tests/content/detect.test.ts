@@ -46,6 +46,15 @@ describe("detectTermsPrompt", () => {
     expect(d?.termsUrls).toHaveLength(1);
   });
 
+  test("cookie banner 'by continuing to use this site' → not high", () => {
+    expect(detectTermsPrompt(fixture("cookie-banner.html"), PAGE)?.confidence ?? null).not.toBe("high");
+  });
+
+  test("a lone Continue button is not a sign-up signal", () => {
+    const d = detectTermsPrompt(doc('<p>I agree to the <a href="/terms">Terms</a></p><button>Continue</button>'), PAGE);
+    expect(d?.confidence).toBe("low");
+  });
+
   test("normalises links", () => {
     const hrefs = ["/terms", "/terms#fees", "javascript:void(0)", "#", "https://x.com/rental-terms", "/a-terms", "/b-terms"];
     const links = hrefs.map((h) => `<a href="${h}">terms</a>`).join(" ");

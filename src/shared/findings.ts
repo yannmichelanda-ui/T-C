@@ -17,5 +17,5 @@ export function summarize(findings: Finding[]): { high: number; medium: number; 
 
 export function shouldShowPanel(result: AnalysisResult): boolean {
   if (result.status === "error") return true;
-  return result.findings.some((f) => f.severity !== "low");
+  return (result.unreadUrls?.length ?? 0) > 0 || result.findings.some((f) => f.severity !== "low");
 }

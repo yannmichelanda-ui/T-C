@@ -26,7 +26,7 @@ export type ErrorReason =
   | "unreadable";
 
 export type AnalysisResult =
-  | { status: "ok"; findings: Finding[]; docUrls: string[] }
+  | { status: "ok"; findings: Finding[]; docUrls: string[]; unreadUrls?: string[] }
   | { status: "error"; reason: ErrorReason; message: string; docUrls: string[] };
 
 export type TermsDoc =
