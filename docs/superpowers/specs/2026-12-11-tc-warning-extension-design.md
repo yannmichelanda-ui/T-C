@@ -1,6 +1,6 @@
 # T&C Money-Trap Warner — Design
 
-Date: 2026-12-11 · Status: draft, awaiting approval
+Date: 2026-12-11 · Status: approved
 
 ## Intent
 
@@ -52,6 +52,9 @@ The core question the tool answers: **"What could this cost me, and when?"**
 
 - Chrome Manifest V3 extension (also loads in Edge/Brave). Loaded unpacked by the user; no store
   publishing required for v1.
+- Use only standard WebExtension APIs (no Chrome-only features) so a Safari build is possible later:
+  Safari needs the extension wrapped in a macOS app via Xcode (`safari-web-extension-converter`),
+  which is out of scope for v1 and must be done on a Mac.
 - Analysis via the Anthropic API using the **user's own API key**, entered once in the extension
   options and stored in `chrome.storage.local`. Calls go straight from the extension to the API.
 - Terms are public documents, so sending them to the API is acceptable. Nothing else from the page
