@@ -28,6 +28,7 @@
 
 ## Review Focus
 
+0. (Languages for detection: English, German, Spanish, Dutch, French, Italian, Swedish.)
 1. **Helper not installed (the first-run state):** `chrome.runtime.sendNativeMessage` fails → error `no_helper`, and the panel shows the install command plus the "Check with Claude" button. Test: Task 7, `background.test.ts › missing host → no_helper`; Task 6, `panel.test.ts › no_helper shows install command and fallback`.
 2. **Claude Code logged out, or the usage limit reached:** a specific message ("Claude Code isn't logged in — run `claude` in Terminal and log in" / "You've reached your Claude usage limit — try again later or use Check with Claude"), with no retry. Test: Task 5, `test_analyze.py::test_maps_cli_errors`.
 3. **Claude returns prose, broken JSON, or JSON of the wrong shape:** retry once, then `bad_output`. Test: Task 5, `test_analyze.py::test_retries_once_then_bad_output`.
@@ -130,9 +131,9 @@ README.md
   ```
 
 Rules (case- and accent-insensitive):
-- **Terms link:** an `<a>` whose text or href matches `terms|conditions|t&c|tos|terms of (use|service)|agb|cgv|cgu|condiciones|terminos|voorwaarden|condizioni|nutzungsbedingungen|geschaftsbedingungen`.
-- **Accept context:** the link sits in, or next to, a `label` or element that contains a checkbox; or the nearest block (up to 3 ancestors) has text matching `agree|accept|akzeptier|acepto|aceptar|akkoord|accepte|accetto|by (creating|signing|continuing|registering)`.
-- **Sign-up signal → `"high"`:** an `input[type=password]`, or a button/submit whose text matches `sign up|create account|register|registr|book|pay|checkout|continue|crear cuenta|account aanmaken|konto erstellen|creer un compte|inscri`. Accept context without a sign-up signal → `"low"`.
+- **Terms link:** an `<a>` whose text or href matches `terms|conditions|t&c|tos|terms of (use|service)|agb|cgv|cgu|condiciones|terminos|voorwaarden|condizioni|termini|nutzungsbedingungen|geschaftsbedingungen|villkor|anvandarvillkor|kopvillkor`.
+- **Accept context:** the link sits in, or next to, a `label` or element that contains a checkbox; or the nearest block (up to 3 ancestors) has text matching `agree|accept|akzeptier|acepto|aceptar|akkoord|accepte|accetto|accettare|godkanner|godkann|by (creating|signing|continuing|registering)`.
+- **Sign-up signal → `"high"`:** an `input[type=password]`, or a button/submit whose text matches `sign up|create account|register|registr|book|pay|checkout|continue|crear cuenta|account aanmaken|konto erstellen|creer un compte|inscri|crea account|registrati|iscriviti|acquista|skapa konto|registrera|kop|betala|fortsatt`. Accept context without a sign-up signal → `"low"`.
 - Terms links inside `footer`/`nav` with no accept context are ignored.
 - Normalise links: resolve relative hrefs against `pageUrl`; drop `javascript:`, `mailto:` and `#`-only hrefs; strip fragments; remove duplicates; keep the first 3.
 
@@ -142,7 +143,7 @@ Rules (case- and accent-insensitive):
   test("'By creating an account you agree to our Terms' → high")
   test("footer-only Terms link → null")
   test("accept checkbox but no signup signal → low")
-  test("multilingual")   // DE "Ich akzeptiere die AGB", ES "Acepto los términos y condiciones", NL "Ik ga akkoord met de algemene voorwaarden", FR "J'accepte les CGV" — each with a password field → high
+  test("multilingual")   // DE "Ich akzeptiere die AGB", ES "Acepto los términos y condiciones", NL "Ik ga akkoord met de algemene voorwaarden", FR "J'accepte les CGV", IT "Accetto i termini e condizioni", SV "Jag godkänner användarvillkoren" — each with a password field → high
   test("normalises links")
   // page "https://shop.example/signup", hrefs ["/terms", "/terms#fees", "javascript:void(0)", "#", "https://x.com/rental-terms", "/a-terms", "/b-terms"]
   // → ["https://shop.example/terms", "https://x.com/rental-terms", "https://shop.example/a-terms"]
