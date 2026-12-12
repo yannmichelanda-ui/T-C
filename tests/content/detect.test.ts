@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { describe, expect, test } from "vitest";
-import { detectTermsPrompt } from "../../src/content/detect";
+import { detectTermsPrompt, findTermsLinks } from "../../src/content/detect";
 
 const PAGE = "https://shop.example/signup";
 const fixture = (name: string) =>
@@ -53,6 +53,32 @@ describe("detectTermsPrompt", () => {
   test("a lone Continue button is not a sign-up signal", () => {
     const d = detectTermsPrompt(doc('<p>I agree to the <a href="/terms">Terms</a></p><button>Continue</button>'), PAGE);
     expect(d?.confidence).toBe("low");
+  });
+
+  test("eBay-style 'User Agreement' sign-up → high", () => {
+    const d = detectTermsPrompt(doc(`<form><input type="email"><input type="password">
+      <p>By selecting Create personal account, you agree to our <a href="https://www.ebay.com/help/policies/user-agreement?id=4259">User Agreement</a> and acknowledge reading our <a href="/privacy">User Privacy Notice</a>.</p>
+      <button>Create personal account</button></form>`), PAGE);
+    expect(d).toEqual({ termsUrls: ["https://www.ebay.com/help/policies/user-agreement?id=4259"], confidence: "high" });
+  });
+
+  test.each([
+    ["DE", 'Ich akzeptiere die <a href="/x">Nutzungsvereinbarung</a>'],
+    ["ES", 'Acepto el <a href="/x">Acuerdo de usuario</a>'],
+    ["NL", 'Ik ga akkoord met de <a href="/x">gebruikersovereenkomst</a>'],
+    ["FR", "J'accepte le <a href=\"/x\">contrat d'utilisation</a>"],
+    ["IT", 'Accetto l\'<a href="/x">accordo per gli utenti</a>'],
+    ["SV", 'Jag godkänner <a href="/x">användaravtalet</a>'],
+  ])("agreement wording: %s", (_lang, label) => {
+    const d = detectTermsPrompt(doc(`<form><input type="password"><label><input type="checkbox"> ${label}</label></form>`), PAGE);
+    expect(d?.termsUrls).toEqual(["https://shop.example/x"]);
+  });
+
+  test("findTermsLinks finds footer terms links on a home page", () => {
+    const home = doc(`<main><h1>Deals</h1><a href="/c/phones">Phones</a></main>
+      <footer><a href="/help/user-agreement">User Agreement</a> <a href="/privacy">Privacy</a> <a href="/cookies">Cookies</a> <a href="/terms#x">Terms</a></footer>`);
+    expect(findTermsLinks(home, "https://shop.example/")).toEqual(["https://shop.example/help/user-agreement", "https://shop.example/terms"]);
+    expect(findTermsLinks(doc("<p>No legal links</p>"), PAGE)).toEqual([]);
   });
 
   test("normalises links", () => {

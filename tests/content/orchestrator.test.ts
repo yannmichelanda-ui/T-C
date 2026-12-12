@@ -103,4 +103,27 @@ describe("Orchestrator", () => {
     expect(last.result).toMatchObject({ status: "error", reason: "claude_error" });
     expect(last.result.message).toMatch(/Reload the page/);
   });
+
+  test("checkThisPage on a home page checks the linked terms, not the page", async () => {
+    const { orch, sent, panel } = setup({
+      page: '<body><main><h1>Deals</h1><p>Phones, laptops and more.</p></main><footer><a href="/help/user-agreement">User Agreement</a> <a href="/privacy">Privacy</a></footer></body>',
+      analyzeResult: { status: "ok", findings: [], docUrls: [] },
+    });
+    await orch.checkThisPage();
+    expect(sent.find((m) => m.type === "fetchDoc")).toEqual({ type: "fetchDoc", url: "https://tickets.example/help/user-agreement" });
+    const analyze = sent.find((m) => m.type === "analyze") as Extract<Msg, { type: "analyze" }>;
+    expect(analyze.docs[0].url).toBe("https://tickets.example/help/user-agreement");
+    expect((analyze.docs[0] as { text: string }).text).toContain("300% of the ticket price");
+    expect(panel.render.mock.calls.at(-1)![0].kind).toBe("result");
+  });
+
+  test("checkThisPage is not limited by the automatic-check cap", async () => {
+    const { orch, sent } = setup();
+    for (let i = 0; i < 4; i++) {
+      document.body.innerHTML = `<form><input type="password"><label><input type="checkbox"> I agree to the <a href="/terms?v=${i}">Terms</a></label></form>`;
+      await orch.scan();
+    }
+    await orch.checkThisPage();
+    expect(sent.filter((m) => m.type === "analyze")).toHaveLength(4);
+  });
 });

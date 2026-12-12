@@ -1,4 +1,4 @@
-import { detectTermsPrompt } from "./detect";
+import { detectTermsPrompt, findTermsLinks, looksLikeTermsPage } from "./detect";
 import { htmlToText } from "./htmlToText";
 import type { PanelState } from "./panel";
 import { shouldShowPanel } from "../shared/findings";
@@ -56,8 +56,20 @@ export class Orchestrator {
     }
   }
 
+  /**
+   * Manual check. On a terms page, checks the page itself; on any other page that links to terms
+   * (a home page footer, a sign-up form), checks those linked documents; otherwise the page text.
+   */
   async checkThisPage(): Promise<void> {
     const url = this.deps.pageUrl;
+    const here = url.split("#")[0];
+    const links = looksLikeTermsPage(this.deps.doc, url)
+      ? []
+      : findTermsLinks(this.deps.doc, url).filter((u) => u !== here);
+    if (links.length) {
+      await this.guarded(() => this.run(links, true), links);
+      return;
+    }
     await this.guarded(async () => {
       this.deps.panel.render({ kind: "checking", host: this.host });
       const t = htmlToText(this.deps.doc.documentElement.outerHTML, url);
@@ -83,7 +95,7 @@ export class Orchestrator {
     }
   }
 
-  private async run(urls: string[]): Promise<void> {
+  private async run(urls: string[], manual = false): Promise<void> {
     this.deps.panel.render({ kind: "checking", host: this.host });
     const docs: TermsDoc[] = [];
     const unreadUrls: string[] = [];
@@ -116,7 +128,7 @@ export class Orchestrator {
         await this.deps.send({ type: "report", result });
       }
     }
-    if (shouldShowPanel(result)) this.deps.panel.render({ kind: "result", host: this.host, result, docs });
+    if (manual || shouldShowPanel(result)) this.deps.panel.render({ kind: "result", host: this.host, result, docs });
     else this.deps.panel.remove();
   }
 }

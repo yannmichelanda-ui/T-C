@@ -7,7 +7,7 @@ const MAX_URLS = 3;
 
 // Patterns run on lower-cased text with accents removed (see norm()).
 const TERMS_RE =
-  /\b(t&c|tos|agb|cgv|cgu)\b|terms|conditions|condiciones|terminos|termini|voorwaarden|condizioni|nutzungsbedingungen|geschaftsbedingungen|villkor/;
+  /\b(t&c|tos|agb|cgv|cgu)\b|terms|conditions|condiciones|terminos|termini|voorwaarden|condizioni|nutzungsbedingungen|geschaftsbedingungen|villkor|agreement|acuerdo|overeenkomst|vereinbarung|contrat d.utilisation|accordo|avtal/;
 const ACCEPT_RE =
   /agree|accept|akzeptier|acepto|aceptar|akkoord|accetto|accettare|godkann|by (creating|signing|continuing|registering)/;
 const SIGNUP_RE =
@@ -71,4 +71,27 @@ export function detectTermsPrompt(doc: Document, pageUrl: string): Detection | n
   }
   if (urls.length === 0) return null;
   return { termsUrls: urls, confidence: hasSignupSignal(doc) ? "high" : "low" };
+}
+
+/** Every terms-like link on the page, wherever it is (footer included). Used by "Check this page". */
+export function findTermsLinks(doc: Document, pageUrl: string): string[] {
+  const urls: string[] = [];
+  for (const a of Array.from(doc.querySelectorAll("a"))) {
+    if (!isTermsLink(a)) continue;
+    const url = normaliseUrl(a.getAttribute("href"), pageUrl);
+    if (url && !urls.includes(url)) urls.push(url);
+    if (urls.length === MAX_URLS) break;
+  }
+  return urls;
+}
+
+/** True when the page itself looks like a terms document (by its address or title). */
+export function looksLikeTermsPage(doc: Document, pageUrl: string): boolean {
+  let path = "";
+  try {
+    path = new URL(pageUrl).pathname;
+  } catch {
+    /* ignore */
+  }
+  return TERMS_RE.test(norm(path)) || TERMS_RE.test(norm(doc.title));
 }

@@ -85,6 +85,14 @@ describe("panel", () => {
     expect(a?.textContent).toBe("Open terms");
   });
 
+  test("says what was checked", () => {
+    const words = "word ".repeat(1234);
+    mountPanel(document, actions).render({ kind: "result", host: "h", result: { status: "ok", docUrls: [], findings: [] },
+      docs: [{ url: "https://www.ebay.com/help/policies/user-agreement?id=4259", kind: "text", text: words }, { url: "https://x.example/t.pdf", kind: "pdf", base64: "JVBERg==" }] });
+    expect(shadowText()).toContain("Checked: www.ebay.com/help/policies/user-agreement (1,234 words)");
+    expect(shadowText()).toContain("x.example/t.pdf (PDF)");
+  });
+
   test("checking state renders its copy", () => {
     mountPanel(document, actions).render({ kind: "checking", host: "h" });
     expect(shadowText()).toContain("Checking terms…");

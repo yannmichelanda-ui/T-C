@@ -32,6 +32,7 @@ details { margin-top: 4px; color: #444; }
 summary { cursor: pointer; color: #555; }
 .quote { font-style: italic; margin-top: 4px; }
 .muted { color: #555; }
+.checked { color: #777; font-size: 12px; margin-top: 10px; border-top: 1px solid #eee; padding-top: 6px; word-break: break-all; }
 .error { font-weight: 600; color: #b71c1c; }
 button.action { margin-top: 10px; padding: 6px 10px; border: 1px solid #888; border-radius: 6px; background: #f5f5f5; cursor: pointer; font: inherit; }
 code { background: #f1f1f1; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
@@ -96,6 +97,23 @@ export function mountPanel(doc: Document, actions: PanelActions): { render(s: Pa
     }
   }
 
+  function checkedLine(docs: TermsDoc[]): HTMLElement | null {
+    if (!docs.length) return null;
+    const parts = docs.map((d) => {
+      let label = d.url;
+      try {
+        const u = new URL(d.url);
+        label = (u.host + u.pathname).replace(/\/$/, "");
+      } catch {
+        /* keep raw */
+      }
+      if (d.kind === "pdf") return `${label} (PDF)`;
+      const words = d.text.split(/\s+/).filter(Boolean).length;
+      return `${label} (${words.toLocaleString("en-US")} words)`;
+    });
+    return el(doc, "div", `Checked: ${parts.join(", ")}`, "checked");
+  }
+
   function renderOk(panel: HTMLElement, findings: Finding[], unreadUrls: string[]) {
     const sorted = sortFindings(findings);
     const c = summarize(sorted);
@@ -146,7 +164,11 @@ export function mountPanel(doc: Document, actions: PanelActions): { render(s: Pa
       panel.append(el(doc, "div", "Checking terms…", "muted"));
       return;
     }
-    if (state.result.status === "ok") renderOk(panel, state.result.findings, state.result.unreadUrls ?? []);
+    if (state.result.status === "ok") {
+      renderOk(panel, state.result.findings, state.result.unreadUrls ?? []);
+      const checked = checkedLine(state.docs);
+      if (checked) panel.append(checked);
+    }
     else renderError(panel, state.result, state.docs);
   }
 
